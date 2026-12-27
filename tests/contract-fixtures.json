@@ -1,0 +1,978 @@
+{
+  "operations": {
+    "context": {
+      "method": "POST",
+      "path": "/api/admin/v1/context",
+      "request": {},
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "userId": "test-admin",
+          "displayName": "測試管理員",
+          "permissions": [
+            "APP_READ",
+            "APP_WRITE"
+          ],
+          "capabilityOptions": [
+            {
+              "value": "display",
+              "label": "文字顯示"
+            },
+            {
+              "value": "microphone",
+              "label": "麥克風"
+            }
+          ],
+          "defaultIconUrl": "https://apps.example.com/icons/default.svg"
+        }
+      }
+    },
+    "list": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/list",
+      "request": {
+        "keyword": "knowledge",
+        "page": 1,
+        "pageSize": 20
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "items": [
+            {
+              "appId": "knowledge",
+              "appName": "企業知識庫",
+              "iconUrl": "https://apps.example.com/icons/default.svg",
+              "entryUrl": "https://apps.example.com/knowledge",
+              "minBridgeVersion": "1.0.0",
+              "requiredCapabilities": [
+                "display"
+              ],
+              "status": "DRAFT",
+              "revision": 1,
+              "hasApprovedAudience": true,
+              "updatedAt": "2026-12-27T07:00:01Z"
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "pageSize": 20
+        }
+      }
+    },
+    "detail": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/detail",
+      "request": {
+        "appId": "knowledge"
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 1,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z"
+        }
+      }
+    },
+    "create": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/create",
+      "request": {
+        "appId": "knowledge",
+        "appName": "企業知識庫",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ]
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 1,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z"
+        }
+      }
+    },
+    "update": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/update",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
+        "expectedRevision": 2
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "Knowledge Hub",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 3,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:03Z"
+        }
+      }
+    },
+    "setStatus": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/setStatus",
+      "request": {
+        "appId": "knowledge",
+        "status": "PUBLISHED",
+        "expectedRevision": 1
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 2,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:02Z"
+        }
+      }
+    }
+  },
+  "flow": [
+    {
+      "operation": "context",
+      "request": {},
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "userId": "test-admin",
+          "displayName": "測試管理員",
+          "permissions": [
+            "APP_READ",
+            "APP_WRITE"
+          ],
+          "capabilityOptions": [
+            {
+              "value": "display",
+              "label": "文字顯示"
+            },
+            {
+              "value": "microphone",
+              "label": "麥克風"
+            }
+          ],
+          "defaultIconUrl": "https://apps.example.com/icons/default.svg"
+        }
+      }
+    },
+    {
+      "operation": "create",
+      "request": {
+        "appId": "knowledge",
+        "appName": "企業知識庫",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ]
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 1,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z"
+        }
+      }
+    },
+    {
+      "operation": "list",
+      "request": {
+        "page": 1,
+        "pageSize": 20
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "items": [
+            {
+              "appId": "knowledge",
+              "appName": "企業知識庫",
+              "iconUrl": "https://apps.example.com/icons/default.svg",
+              "entryUrl": "https://apps.example.com/knowledge",
+              "minBridgeVersion": "1.0.0",
+              "requiredCapabilities": [
+                "display"
+              ],
+              "status": "DRAFT",
+              "revision": 1,
+              "hasApprovedAudience": true,
+              "updatedAt": "2026-12-27T07:00:01Z"
+            }
+          ],
+          "total": 1,
+          "page": 1,
+          "pageSize": 20
+        }
+      }
+    },
+    {
+      "operation": "detail",
+      "request": {
+        "appId": "knowledge"
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 1,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z"
+        }
+      }
+    },
+    {
+      "operation": "setStatus",
+      "request": {
+        "appId": "knowledge",
+        "status": "PUBLISHED",
+        "expectedRevision": 1
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 2,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:02Z"
+        }
+      }
+    },
+    {
+      "operation": "update",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
+        "expectedRevision": 2
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "Knowledge Hub",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 3,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:03Z"
+        }
+      }
+    },
+    {
+      "operation": "setStatus",
+      "request": {
+        "appId": "knowledge",
+        "status": "DRAFT",
+        "expectedRevision": 3
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "Knowledge Hub",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 4,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:04Z"
+        }
+      }
+    }
+  ],
+  "errors": {
+    "context": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      }
+    ],
+    "list": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      }
+    ],
+    "detail": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      },
+      {
+        "case": "notFound",
+        "httpStatus": 404,
+        "response": {
+          "code": 31003,
+          "message": "Application not found.",
+          "data": null
+        }
+      }
+    ],
+    "create": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      },
+      {
+        "case": "duplicate",
+        "httpStatus": 409,
+        "response": {
+          "code": 31004,
+          "message": "Application ID already exists.",
+          "data": null
+        }
+      },
+      {
+        "case": "url",
+        "httpStatus": 200,
+        "response": {
+          "code": 31006,
+          "message": "URL origin is not approved.",
+          "data": null
+        }
+      },
+      {
+        "case": "capability",
+        "httpStatus": 200,
+        "response": {
+          "code": 31009,
+          "message": "Unsupported capability.",
+          "data": null
+        }
+      }
+    ],
+    "update": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      },
+      {
+        "case": "notFound",
+        "httpStatus": 404,
+        "response": {
+          "code": 31003,
+          "message": "Application not found.",
+          "data": null
+        }
+      },
+      {
+        "case": "stale",
+        "httpStatus": 409,
+        "response": {
+          "code": 31005,
+          "message": "Application changed. Reload and try again.",
+          "data": null
+        }
+      },
+      {
+        "case": "url",
+        "httpStatus": 200,
+        "response": {
+          "code": 31006,
+          "message": "URL origin is not approved.",
+          "data": null
+        }
+      },
+      {
+        "case": "published",
+        "httpStatus": 200,
+        "response": {
+          "code": 31008,
+          "message": "Unpublish the application before changing protected configuration.",
+          "data": null
+        }
+      },
+      {
+        "case": "capability",
+        "httpStatus": 200,
+        "response": {
+          "code": 31009,
+          "message": "Unsupported capability.",
+          "data": null
+        }
+      }
+    ],
+    "setStatus": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      },
+      {
+        "case": "notFound",
+        "httpStatus": 404,
+        "response": {
+          "code": 31003,
+          "message": "Application not found.",
+          "data": null
+        }
+      },
+      {
+        "case": "stale",
+        "httpStatus": 409,
+        "response": {
+          "code": 31005,
+          "message": "Application changed. Reload and try again.",
+          "data": null
+        }
+      },
+      {
+        "case": "audience",
+        "httpStatus": 200,
+        "response": {
+          "code": 31007,
+          "message": "No approved audience configured.",
+          "data": null
+        }
+      },
+      {
+        "case": "url",
+        "httpStatus": 200,
+        "response": {
+          "code": 31006,
+          "message": "URL origin is not approved.",
+          "data": null
+        }
+      },
+      {
+        "case": "capability",
+        "httpStatus": 200,
+        "response": {
+          "code": 31009,
+          "message": "Unsupported capability.",
+          "data": null
+        }
+      }
+    ]
+  },
+  "說明": "僅虛構資料；示意網域不可用於實際生產。response 是 HTTP body，httpStatus 是實際回應状态；不得把它當成後端實作。",
+  "negativeScenarios": [
+    {
+      "operation": "create",
+      "case": "duplicateAppId",
+      "precondition": "registry has knowledge",
+      "request": {
+        "appId": "knowledge",
+        "appName": "企業知識庫",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ]
+      },
+      "httpStatus": 409,
+      "response": {
+        "code": 31004,
+        "message": "Application ID already exists.",
+        "data": null
+      }
+    },
+    {
+      "operation": "create",
+      "case": "unapprovedHttpsOrigin",
+      "precondition": "origin not in approved registry",
+      "request": {
+        "appId": "knowledge",
+        "appName": "企業知識庫",
+        "entryUrl": "https://not-approved.example.net/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ]
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 31006,
+        "message": "URL origin is not approved.",
+        "data": null
+      }
+    },
+    {
+      "operation": "update",
+      "case": "staleEdit",
+      "precondition": "knowledge revision is 2",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
+        "expectedRevision": 1
+      },
+      "httpStatus": 409,
+      "response": {
+        "code": 31005,
+        "message": "Application changed. Reload and try again.",
+        "data": null
+      }
+    },
+    {
+      "operation": "update",
+      "case": "publishedConfigChange",
+      "precondition": "knowledge published revision 2 and entryUrl differs",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/other",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
+        "expectedRevision": 2
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 31008,
+        "message": "Unpublish the application before changing protected configuration.",
+        "data": null
+      }
+    },
+    {
+      "operation": "setStatus",
+      "case": "publishWithoutAudience",
+      "precondition": "knowledge draft revision 1; hasApprovedAudience false",
+      "request": {
+        "appId": "knowledge",
+        "status": "PUBLISHED",
+        "expectedRevision": 1
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 31007,
+        "message": "No approved audience configured.",
+        "data": null
+      }
+    },
+    {
+      "operation": "update",
+      "case": "readOnlyAdmin",
+      "precondition": "actor APP_READ only",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
+        "expectedRevision": 2
+      },
+      "httpStatus": 403,
+      "response": {
+        "code": 31002,
+        "message": "Permission denied.",
+        "data": null
+      }
+    },
+    {
+      "operation": "create",
+      "case": "unknownCapability",
+      "precondition": "unsupported not in context capabilityOptions",
+      "request": {
+        "appId": "knowledge",
+        "appName": "企業知識庫",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "unsupported"
+        ]
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 31009,
+        "message": "Unsupported capability.",
+        "data": null
+      }
+    },
+    {
+      "operation": "list",
+      "case": "ssoExpired",
+      "precondition": "company SSO session invalid",
+      "request": {
+        "keyword": "knowledge",
+        "page": 1,
+        "pageSize": 20
+      },
+      "httpStatus": 401,
+      "response": {
+        "code": 31001,
+        "message": "Sign-in required.",
+        "data": null
+      }
+    }
+  ],
+  "policyScenarios": [
+    {
+      "operation": "detail",
+      "case": "dynamicAudienceRevoked",
+      "precondition": "knowledge PUBLISHED rev2; approved policy removed without app row mutation",
+      "request": {
+        "appId": "knowledge"
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 2,
+          "hasApprovedAudience": false,
+          "updatedAt": "2026-12-27T07:00:02Z"
+        }
+      },
+      "nativeExpected": "catalog/mine filters, launch denies; status/revision unchanged"
+    },
+    {
+      "operation": "update",
+      "case": "sameCapabilitySetNoop",
+      "precondition": "knowledge PUBLISHED rev2, appName Knowledge Hub, all fields equal to request except capability order; stored [display,microphone]",
+      "request": {
+        "appId": "knowledge",
+        "appName": "Knowledge Hub",
+        "iconUrl": "https://apps.example.com/icons/default.svg",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "microphone",
+          "display"
+        ],
+        "expectedRevision": 2
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "Knowledge Hub",
+          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display",
+            "microphone"
+          ],
+          "status": "PUBLISHED",
+          "revision": 2,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:02Z"
+        }
+      }
+    }
+  ]
+}
