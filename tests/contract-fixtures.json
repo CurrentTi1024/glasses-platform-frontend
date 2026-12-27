@@ -25,7 +25,9 @@
               "label": "麥克風"
             }
           ],
-          "defaultIconUrl": "https://apps.example.com/icons/default.svg"
+          "defaultIconUrl": "https://apps.example.com/icons/default.svg",
+          "departmentId": "test-dept",
+          "departmentName": "測試部門"
         }
       }
     },
@@ -54,8 +56,9 @@
               ],
               "status": "DRAFT",
               "revision": 1,
-              "hasApprovedAudience": true,
-              "updatedAt": "2026-12-27T07:00:01Z"
+              "hasApprovedAudience": false,
+              "updatedAt": "2026-12-27T07:00:01Z",
+              "hasIcon": false
             }
           ],
           "total": 1,
@@ -85,8 +88,9 @@
           ],
           "status": "DRAFT",
           "revision": 1,
-          "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:01Z"
+          "hasApprovedAudience": false,
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": false
         }
       }
     },
@@ -117,8 +121,9 @@
           ],
           "status": "DRAFT",
           "revision": 1,
-          "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:01Z"
+          "hasApprovedAudience": false,
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": false
         }
       }
     },
@@ -128,13 +133,12 @@
       "request": {
         "appId": "knowledge",
         "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
         "entryUrl": "https://apps.example.com/knowledge",
         "minBridgeVersion": "1.0.0",
         "requiredCapabilities": [
           "display"
         ],
-        "expectedRevision": 2
+        "expectedRevision": 3
       },
       "httpStatus": 200,
       "response": {
@@ -143,16 +147,17 @@
         "data": {
           "appId": "knowledge",
           "appName": "Knowledge Hub",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
             "display"
           ],
           "status": "PUBLISHED",
-          "revision": 3,
+          "revision": 4,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:03Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
         }
       }
     },
@@ -162,7 +167,7 @@
       "request": {
         "appId": "knowledge",
         "status": "PUBLISHED",
-        "expectedRevision": 1
+        "expectedRevision": 2
       },
       "httpStatus": 200,
       "response": {
@@ -171,18 +176,49 @@
         "data": {
           "appId": "knowledge",
           "appName": "企業知識庫",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
             "display"
           ],
           "status": "PUBLISHED",
-          "revision": 2,
+          "revision": 3,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:02Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
         }
       }
+    },
+    "uploadIcon": {
+      "method": "POST",
+      "path": "/api/admin-app/v1/uploadIcon",
+      "request": {
+        "appId": "knowledge",
+        "expectedRevision": 1,
+        "file": "@icon.png"
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "企業知識庫",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "DRAFT",
+          "revision": 2,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
+        }
+      },
+      "requestContentType": "multipart/form-data"
     }
   },
   "flow": [
@@ -210,7 +246,9 @@
               "label": "麥克風"
             }
           ],
-          "defaultIconUrl": "https://apps.example.com/icons/default.svg"
+          "defaultIconUrl": "https://apps.example.com/icons/default.svg",
+          "departmentId": "test-dept",
+          "departmentName": "測試部門"
         }
       }
     },
@@ -240,8 +278,9 @@
           ],
           "status": "DRAFT",
           "revision": 1,
-          "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:01Z"
+          "hasApprovedAudience": false,
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": false
         }
       }
     },
@@ -268,8 +307,9 @@
               ],
               "status": "DRAFT",
               "revision": 1,
-              "hasApprovedAudience": true,
-              "updatedAt": "2026-12-27T07:00:01Z"
+              "hasApprovedAudience": false,
+              "updatedAt": "2026-12-27T07:00:01Z",
+              "hasIcon": false
             }
           ],
           "total": 1,
@@ -299,16 +339,18 @@
           "status": "DRAFT",
           "revision": 1,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:01Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": false
         }
-      }
+      },
+      "precondition": "隔離驗收已由資料庫管理者明確新增 knowledge 的測試 USER/DEPARTMENT/ALL 授權規則；不是管理 API。"
     },
     {
-      "operation": "setStatus",
+      "operation": "uploadIcon",
       "request": {
         "appId": "knowledge",
-        "status": "PUBLISHED",
-        "expectedRevision": 1
+        "expectedRevision": 1,
+        "file": "@icon.png"
       },
       "httpStatus": 200,
       "response": {
@@ -317,30 +359,26 @@
         "data": {
           "appId": "knowledge",
           "appName": "企業知識庫",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
             "display"
           ],
-          "status": "PUBLISHED",
+          "status": "DRAFT",
           "revision": 2,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:02Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
         }
-      }
+      },
+      "requestContentType": "multipart/form-data"
     },
     {
-      "operation": "update",
+      "operation": "setStatus",
       "request": {
         "appId": "knowledge",
-        "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
-        "entryUrl": "https://apps.example.com/knowledge",
-        "minBridgeVersion": "1.0.0",
-        "requiredCapabilities": [
-          "display"
-        ],
+        "status": "PUBLISHED",
         "expectedRevision": 2
       },
       "httpStatus": 200,
@@ -349,8 +387,8 @@
         "message": "success",
         "data": {
           "appId": "knowledge",
-          "appName": "Knowledge Hub",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "appName": "企業知識庫",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
@@ -359,15 +397,21 @@
           "status": "PUBLISHED",
           "revision": 3,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:03Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
         }
       }
     },
     {
-      "operation": "setStatus",
+      "operation": "update",
       "request": {
         "appId": "knowledge",
-        "status": "DRAFT",
+        "appName": "Knowledge Hub",
+        "entryUrl": "https://apps.example.com/knowledge",
+        "minBridgeVersion": "1.0.0",
+        "requiredCapabilities": [
+          "display"
+        ],
         "expectedRevision": 3
       },
       "httpStatus": 200,
@@ -377,16 +421,45 @@
         "data": {
           "appId": "knowledge",
           "appName": "Knowledge Hub",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
+          "entryUrl": "https://apps.example.com/knowledge",
+          "minBridgeVersion": "1.0.0",
+          "requiredCapabilities": [
+            "display"
+          ],
+          "status": "PUBLISHED",
+          "revision": 4,
+          "hasApprovedAudience": true,
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
+        }
+      }
+    },
+    {
+      "operation": "setStatus",
+      "request": {
+        "appId": "knowledge",
+        "status": "DRAFT",
+        "expectedRevision": 4
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "appId": "knowledge",
+          "appName": "Knowledge Hub",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
             "display"
           ],
           "status": "DRAFT",
-          "revision": 4,
+          "revision": 5,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:04Z"
+          "updatedAt": "2026-12-27T07:00:01Z",
+          "hasIcon": true
         }
       }
     }
@@ -744,10 +817,102 @@
           "message": "Unsupported capability.",
           "data": null
         }
+      },
+      {
+        "case": "missingIcon",
+        "httpStatus": 200,
+        "response": {
+          "code": 31011,
+          "message": "Upload an application icon before publishing.",
+          "data": null
+        }
+      },
+      {
+        "case": "storageUnavailable",
+        "httpStatus": 503,
+        "response": {
+          "code": 31012,
+          "message": "Object storage unavailable.",
+          "data": null
+        }
+      }
+    ],
+    "uploadIcon": [
+      {
+        "case": "malformed",
+        "httpStatus": 400,
+        "response": {
+          "code": 31000,
+          "message": "Invalid request parameters.",
+          "data": null
+        }
+      },
+      {
+        "case": "unauthenticated",
+        "httpStatus": 401,
+        "response": {
+          "code": 31001,
+          "message": "Sign-in required.",
+          "data": null
+        }
+      },
+      {
+        "case": "forbidden",
+        "httpStatus": 403,
+        "response": {
+          "code": 31002,
+          "message": "Permission denied.",
+          "data": null
+        }
+      },
+      {
+        "case": "internal",
+        "httpStatus": 500,
+        "response": {
+          "code": 31999,
+          "message": "An unexpected error occurred.",
+          "data": null
+        }
+      },
+      {
+        "case": "notFound",
+        "httpStatus": 404,
+        "response": {
+          "code": 31003,
+          "message": "Application not found.",
+          "data": null
+        }
+      },
+      {
+        "case": "stale",
+        "httpStatus": 409,
+        "response": {
+          "code": 31005,
+          "message": "Application changed. Reload and try again.",
+          "data": null
+        }
+      },
+      {
+        "case": "invalidImage",
+        "httpStatus": 400,
+        "response": {
+          "code": 31010,
+          "message": "Invalid icon image.",
+          "data": null
+        }
+      },
+      {
+        "case": "storageUnavailable",
+        "httpStatus": 503,
+        "response": {
+          "code": 31012,
+          "message": "Object storage unavailable.",
+          "data": null
+        }
       }
     ]
   },
-  "說明": "僅虛構資料；示意網域不可用於實際生產。response 是 HTTP body，httpStatus 是實際回應状态；不得把它當成後端實作。",
+  "說明": "僅虛構資料。multipart file 的 @icon.png 是說明性輸入，實際須送二進位檔案；不是 JSON body。response 是 HTTP body，httpStatus 是實際回應狀態。URL 為示意，不得將簽名 URL 持久化。",
   "negativeScenarios": [
     {
       "operation": "create",
@@ -792,17 +957,16 @@
     {
       "operation": "update",
       "case": "staleEdit",
-      "precondition": "knowledge revision is 2",
+      "precondition": "knowledge revision is 3",
       "request": {
         "appId": "knowledge",
         "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
         "entryUrl": "https://apps.example.com/knowledge",
         "minBridgeVersion": "1.0.0",
         "requiredCapabilities": [
           "display"
         ],
-        "expectedRevision": 1
+        "expectedRevision": 2
       },
       "httpStatus": 409,
       "response": {
@@ -814,17 +978,16 @@
     {
       "operation": "update",
       "case": "publishedConfigChange",
-      "precondition": "knowledge published revision 2 and entryUrl differs",
+      "precondition": "knowledge published revision 3 and entryUrl differs",
       "request": {
         "appId": "knowledge",
         "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
         "entryUrl": "https://apps.example.com/other",
         "minBridgeVersion": "1.0.0",
         "requiredCapabilities": [
           "display"
         ],
-        "expectedRevision": 2
+        "expectedRevision": 3
       },
       "httpStatus": 200,
       "response": {
@@ -836,11 +999,11 @@
     {
       "operation": "setStatus",
       "case": "publishWithoutAudience",
-      "precondition": "knowledge draft revision 1; hasApprovedAudience false",
+      "precondition": "knowledge DRAFT revision 2, valid icon; hasApprovedAudience false",
       "request": {
         "appId": "knowledge",
         "status": "PUBLISHED",
-        "expectedRevision": 1
+        "expectedRevision": 2
       },
       "httpStatus": 200,
       "response": {
@@ -856,13 +1019,12 @@
       "request": {
         "appId": "knowledge",
         "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
         "entryUrl": "https://apps.example.com/knowledge",
         "minBridgeVersion": "1.0.0",
         "requiredCapabilities": [
           "display"
         ],
-        "expectedRevision": 2
+        "expectedRevision": 3
       },
       "httpStatus": 403,
       "response": {
@@ -906,13 +1068,61 @@
         "message": "Sign-in required.",
         "data": null
       }
+    },
+    {
+      "operation": "setStatus",
+      "case": "publishWithoutIcon",
+      "precondition": "knowledge DRAFT revision 1, pilot audience approved; no icon",
+      "request": {
+        "appId": "knowledge",
+        "status": "PUBLISHED",
+        "expectedRevision": 1
+      },
+      "httpStatus": 200,
+      "response": {
+        "code": 31011,
+        "message": "Upload an application icon before publishing.",
+        "data": null
+      }
+    },
+    {
+      "operation": "uploadIcon",
+      "case": "invalidImage",
+      "precondition": "knowledge DRAFT revision 1; bytes are not a valid image",
+      "request": {
+        "appId": "knowledge",
+        "expectedRevision": 1,
+        "file": "@invalid.png"
+      },
+      "httpStatus": 400,
+      "response": {
+        "code": 31010,
+        "message": "Invalid icon image.",
+        "data": null
+      }
+    },
+    {
+      "operation": "uploadIcon",
+      "case": "storageUnavailable",
+      "precondition": "MinIO unavailable, original icon remains intact",
+      "request": {
+        "appId": "knowledge",
+        "expectedRevision": 1,
+        "file": "@icon.png"
+      },
+      "httpStatus": 503,
+      "response": {
+        "code": 31012,
+        "message": "Object storage unavailable.",
+        "data": null
+      }
     }
   ],
   "policyScenarios": [
     {
       "operation": "detail",
       "case": "dynamicAudienceRevoked",
-      "precondition": "knowledge PUBLISHED rev2; approved policy removed without app row mutation",
+      "precondition": "knowledge PUBLISHED rev3; approved policy removed without app row mutation",
       "request": {
         "appId": "knowledge"
       },
@@ -923,16 +1133,17 @@
         "data": {
           "appId": "knowledge",
           "appName": "企業知識庫",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
             "display"
           ],
           "status": "PUBLISHED",
-          "revision": 2,
+          "revision": 3,
           "hasApprovedAudience": false,
-          "updatedAt": "2026-12-27T07:00:02Z"
+          "updatedAt": "2026-12-27T07:00:02Z",
+          "hasIcon": true
         }
       },
       "nativeExpected": "catalog/mine filters, launch denies; status/revision unchanged"
@@ -940,18 +1151,17 @@
     {
       "operation": "update",
       "case": "sameCapabilitySetNoop",
-      "precondition": "knowledge PUBLISHED rev2, appName Knowledge Hub, all fields equal to request except capability order; stored [display,microphone]",
+      "precondition": "knowledge PUBLISHED rev3, all editable fields match except order; existing icon and capability set unchanged",
       "request": {
         "appId": "knowledge",
         "appName": "Knowledge Hub",
-        "iconUrl": "https://apps.example.com/icons/default.svg",
         "entryUrl": "https://apps.example.com/knowledge",
         "minBridgeVersion": "1.0.0",
         "requiredCapabilities": [
           "microphone",
           "display"
         ],
-        "expectedRevision": 2
+        "expectedRevision": 3
       },
       "httpStatus": 200,
       "response": {
@@ -960,7 +1170,7 @@
         "data": {
           "appId": "knowledge",
           "appName": "Knowledge Hub",
-          "iconUrl": "https://apps.example.com/icons/default.svg",
+          "iconUrl": "https://assets.example.com/glasses/icon.png",
           "entryUrl": "https://apps.example.com/knowledge",
           "minBridgeVersion": "1.0.0",
           "requiredCapabilities": [
@@ -968,9 +1178,10 @@
             "microphone"
           ],
           "status": "PUBLISHED",
-          "revision": 2,
+          "revision": 3,
           "hasApprovedAudience": true,
-          "updatedAt": "2026-12-27T07:00:02Z"
+          "updatedAt": "2026-12-27T07:00:02Z",
+          "hasIcon": true
         }
       }
     }

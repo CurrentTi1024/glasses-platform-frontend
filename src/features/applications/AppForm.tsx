@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import type { AdminApp, AdminContext, AppInput } from '../../shared/api/types';
+import { IconPicker } from './AppIcon';
 import { isKnownStatus } from '../../shared/api/types';
 
 const idPattern = /^[a-z][a-z0-9-]{0,63}$/;
@@ -11,11 +12,10 @@ function validUrl(value: string): boolean {
     return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password;
   } catch { return false; }
 }
-export function validateInput(values: AppInput, create: boolean): string | undefined {
+export function validateInput(values: AppInput): string | undefined {
   if (!idPattern.test(values.appId)) return '應用 ID 須以小寫英文字母開頭，最多 64 字，可包含數字或連字號。';
   if (!values.appName.trim() || values.appName.length > 100) return '應用名稱須為 1–100 字。';
   if (!validUrl(values.entryUrl)) return '請輸入有效的 HTTPS 應用入口。';
-  if ((!create || values.iconUrl) && !validUrl(values.iconUrl)) return '請輸入有效的 HTTPS 圖示網址。';
   if (!versionPattern.test(values.minBridgeVersion)) return '最低 Bridge 版本須為三段非負整數，例如 1.0.0。';
   if (values.requiredCapabilities.length > 32 || new Set(values.requiredCapabilities).size !== values.requiredCapabilities.length) return '必要能力不得重複或超過 32 項。';
 }
@@ -25,19 +25,20 @@ interface Props {
   readOnly: boolean;
   busy: boolean;
   blocked?: boolean;
-  onSave(values: AppInput): Promise<void>;
+  onSave(values: AppInput, file: File | null): Promise<void>;
   onDirtyChange?(dirty: boolean): void;
   onCancel(): void;
 }
 export function AppForm({ context, app, readOnly, busy, blocked = false, onSave, onCancel, onDirtyChange }: Props) {
   const [values, setValues] = useState<AppInput>(() => app ? {
-    appId: app.appId, appName: app.appName, iconUrl: app.iconUrl, entryUrl: app.entryUrl,
+    appId: app.appId, appName: app.appName, entryUrl: app.entryUrl,
     minBridgeVersion: app.minBridgeVersion, requiredCapabilities: [...app.requiredCapabilities],
-  } : { appId: '', appName: '', iconUrl: context.defaultIconUrl, entryUrl: '',
+  } : { appId: '', appName: '', entryUrl: '',
     minBridgeVersion: '1.0.0', requiredCapabilities: [] });
   const [validation, setValidation] = useState<string>();
+  const [file, setFile] = useState<File | null>(null);
   const published = app?.status === 'PUBLISHED';
-  const dirty = app !== undefined && (values.appName !== app.appName || values.iconUrl !== app.iconUrl ||
+  const dirty = app !== undefined && (values.appName !== app.appName ||
     values.entryUrl !== app.entryUrl || values.minBridgeVersion !== app.minBridgeVersion ||
     JSON.stringify([...values.requiredCapabilities].sort()) !== JSON.stringify([...app.requiredCapabilities].sort()));
   useEffect(() => { onDirtyChange?.(dirty); }, [dirty, onDirtyChange]);
@@ -48,9 +49,9 @@ export function AppForm({ context, app, readOnly, busy, blocked = false, onSave,
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (disabled) return;
-    const problem = validateInput(values, !app);
+    const problem = validateInput(values);
     if (problem) { setValidation(problem); return; }
-    await onSave({ ...values, appName: values.appName.trim() });
+    await onSave({ ...values, appName: values.appName.trim() }, file);
   };
   const allCapabilities = [...context.capabilityOptions];
   for (const value of values.requiredCapabilities) {
@@ -69,9 +70,9 @@ export function AppForm({ context, app, readOnly, busy, blocked = false, onSave,
       <label><span>應用入口 <span className="required">*</span></span><input type="url" inputMode="url" value={values.entryUrl}
         disabled={published} onChange={e => change('entryUrl', e.target.value)} maxLength={2048} placeholder="https://…" required />
         <small>僅允許後端核准的 HTTPS 來源。</small></label>
-      <label><span>圖示網址 {app && <span className="required">*</span>}</span><input type="url" inputMode="url" value={values.iconUrl}
-        onChange={e => change('iconUrl', e.target.value)} maxLength={2048} placeholder="https://…" />
-        {!app && <small>留空時使用後端預設圖示。</small>}</label>
+      {!app && <div><p className="field-label">應用圖示（選填）</p>
+        <IconPicker file={file} onChange={setFile} disabled={disabled}/>
+        <small>建立草稿後會上傳選取的圖示；未上傳圖示可保留草稿，但不可上架。</small></div>}
       <label><span>最低 Bridge 版本 <span className="required">*</span></span><input value={values.minBridgeVersion}
         disabled={published} onChange={e => change('minBridgeVersion', e.target.value)} required placeholder="1.0.0" /></label>
       <fieldset disabled={published} className="capability-field"><legend>必要能力</legend>
