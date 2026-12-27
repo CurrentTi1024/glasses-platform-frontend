@@ -43,7 +43,7 @@ export function App({ api, mock = false }: { api: AdminApi; mock?: boolean }) {
       <span className="brand-mark" aria-hidden="true">G</span><span>Glasses Platform<small>管理平台</small></span>
     </Link><nav aria-label="主選單"><Link to="/applications" aria-current={location.pathname.startsWith('/applications')?'page':undefined} className="nav-item"><span aria-hidden="true">▦</span> 應用程式</Link></nav>
       <div className="sidebar-bottom"><span className="avatar" aria-hidden="true">{context?.displayName.slice(0,1)||'?'}</span>
-        <div><strong>{context?.displayName || '未登入'}</strong><small>{context?canWrite(context)?'管理員':'唯讀':'公司 SSO'}</small></div></div>
+        <div><strong>{context?.displayName || '未登入'}</strong><small>{context?canWrite(context)?'管理員':'唯讀':'公司 SSO'}</small>{context?.departmentName && <small>{context.departmentName}</small>}</div></div>
     </aside>
     <div className="workspace">
       <header className="topbar"><span>管理中心</span>{mock && <span className="mock-label" role="status">開發模式 · 模擬資料</span>}</header>

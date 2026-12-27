@@ -4,6 +4,8 @@ export interface CapabilityOption { value: string; label: string }
 export interface AdminContext {
   userId: string;
   displayName: string;
+  departmentId: string;
+  departmentName: string;
   permissions: string[];
   capabilityOptions: CapabilityOption[];
   defaultIconUrl: string;
@@ -11,12 +13,14 @@ export interface AdminContext {
 export interface AppInput {
   appId: string;
   appName: string;
-  iconUrl: string;
   entryUrl: string;
   minBridgeVersion: string;
   requiredCapabilities: string[];
 }
 export interface AdminApp extends AppInput {
+  // Current derived icon URL, not accepted by any metadata write.
+  iconUrl: string;
+  hasIcon: boolean;
   // Unknown future states are read-only, not implicitly published.
   status: string;
   revision: number;
@@ -35,9 +39,10 @@ export interface AppList {
   page: number;
   pageSize: number;
 }
-export type CreateApp = Omit<AppInput, 'iconUrl'> & { iconUrl?: string };
+export type CreateApp = AppInput;
 export type UpdateApp = AppInput & { expectedRevision: number };
 export interface SetStatus { appId: string; status: AppStatus; expectedRevision: number }
+export interface UploadIcon { appId: string; expectedRevision: number; file: File }
 export interface AdminApi {
   context(signal?: AbortSignal): Promise<AdminContext>;
   list(request: AppListRequest, signal?: AbortSignal): Promise<AppList>;
@@ -45,6 +50,7 @@ export interface AdminApi {
   create(request: CreateApp): Promise<AdminApp>;
   update(request: UpdateApp): Promise<AdminApp>;
   setStatus(request: SetStatus): Promise<AdminApp>;
+  uploadIcon(request: UploadIcon): Promise<AdminApp>;
 }
 export const routes = {
   context: '/api/admin/v1/context',
@@ -53,6 +59,7 @@ export const routes = {
   create: '/api/admin-app/v1/create',
   update: '/api/admin-app/v1/update',
   setStatus: '/api/admin-app/v1/setStatus',
+  uploadIcon: '/api/admin-app/v1/uploadIcon',
 } as const;
 export function canWrite(context: AdminContext): boolean {
   return context.permissions.includes('APP_READ') && context.permissions.includes('APP_WRITE');

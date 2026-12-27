@@ -18,3 +18,79 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm audit --omit=dev --audit-level=high
+  browser-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # Exact backend contract commit is deliberately pinned for reproducible integration.
+      - uses: actions/checkout@v4
+        with:
+          repository: CurrentTi1024/glasses-platform-backend
+          ref: 4c5564253d3a43e40abef4f7ed01931f5822e74d
+          path: .ci-backend
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: pip install -r .ci-backend/requirements.lock
+      - run: npx playwright install --with-deps chromium
+      - name: Start isolated PostgreSQL and MinIO
+        run: |
+          pgpassword=$(openssl rand -hex 18)
+          minioaccess="test-$(openssl rand -hex 8)"
+          miniosecret=$(openssl rand -hex 24)
+          echo "::add-mask::$pgpassword"
+          echo "::add-mask::$minioaccess"
+          echo "::add-mask::$miniosecret"
+          export POSTGRES_USER=glasses_test POSTGRES_PASSWORD="$pgpassword" MINIO_ACCESS_KEY="$minioaccess" MINIO_SECRET_KEY="$miniosecret"
+          docker compose -f .ci-backend/deploy/compose.storage.yaml up -d
+          for i in $(seq 1 60); do
+            if docker compose -f .ci-backend/deploy/compose.storage.yaml exec -T postgres pg_isready -U glasses_test -d glasses && curl -fsS http://127.0.0.1:59000/minio/health/live; then break; fi
+            sleep 2
+          done
+          docker compose -f .ci-backend/deploy/compose.storage.yaml exec -T postgres pg_isready -U glasses_test -d glasses
+          curl -fsS http://127.0.0.1:59000/minio/health/live
+          {
+            echo "POSTGRES_USER=glasses_test"
+            echo "POSTGRES_PASSWORD=$pgpassword"
+            echo "MINIO_ACCESS_KEY=$minioaccess"
+            echo "MINIO_SECRET_KEY=$miniosecret"
+            echo "DATABASE_URL=postgresql+asyncpg://glasses_test:$pgpassword@127.0.0.1:55432/glasses"
+            echo "MINIO_ENDPOINT=http://127.0.0.1:59000"
+            echo "MINIO_BUCKET=glasses-browser"
+            echo "APP_ENV=development"
+            echo "DEV_FIXTURE_ENABLED=true"
+            echo "DEV_ADMIN_ENABLED=true"
+          } >> "$GITHUB_ENV"
+      - name: Migrate empty database and create private test bucket
+        run: |
+          cd .ci-backend
+          alembic upgrade head
+          docker compose -f deploy/compose.storage.yaml exec -T postgres psql -U glasses_test -d glasses -v ON_ERROR_STOP=1 -c "INSERT INTO glasses.app_version_policies(platform,min_app_version,latest_app_version,updated_by) VALUES('IOS','1.0.0','1.1.0','test-admin')"
+          python - <<'PY'
+          import boto3, os
+          from botocore.config import Config
+          boto3.client("s3", endpoint_url=os.environ["MINIO_ENDPOINT"],
+                       aws_access_key_id=os.environ["MINIO_ACCESS_KEY"],
+                       aws_secret_access_key=os.environ["MINIO_SECRET_KEY"],
+                       region_name="us-east-1",
+                       config=Config(s3={"addressing_style":"path"})).create_bucket(Bucket=os.environ["MINIO_BUCKET"])
+          PY
+      - name: Real browser and backend contract
+        run: |
+          (cd .ci-backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 5080 --no-proxy-headers) >/tmp/glasses-api.log 2>&1 &
+          VITE_DEV_MOCK=false DEV_API_PROXY_TARGET=http://127.0.0.1:5080 VITE_ICON_ORIGIN=http://127.0.0.1:59000 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort >/tmp/glasses-ui.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5173/api/admin/v1/context -H 'Content-Type: application/json' -d '{}' >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5173/api/admin/v1/context -H 'Content-Type: application/json' -d '{}'
+          GLASSES_BROWSER_URL=http://127.0.0.1:5173 npm run test:browser
+      - if: always()
+        run: docker compose -f .ci-backend/deploy/compose.storage.yaml down -v

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { AdminApi, AdminContext, AppList, AppStatus } from '../../shared/api/types';
+import { AppIcon } from './AppIcon';
 import { canWrite, isKnownStatus } from '../../shared/api/types';
 import { isCancelled, toApiError, type ApiError } from '../../shared/api/client';
 
@@ -72,7 +73,7 @@ export function AppListPage({ api, context }: { api: AdminApi; context: AdminCon
        <div className="table-wrap"><table><thead><tr><th scope="col">應用名稱 / ID</th><th scope="col">上架狀態</th>
         <th scope="col">最低 Bridge 版本</th><th scope="col">必要能力</th><th scope="col">更新時間</th><th scope="col" className="action-cell">操作</th></tr></thead>
         <tbody>{list.items.map(app => <tr key={app.appId}>
-          <td><div className="app-cell"><span className="app-icon" aria-hidden="true">▦</span><div><Link className="app-name" to={`/applications/${encodeURIComponent(app.appId)}/detail`}>{app.appName}</Link><small>{app.appId}</small></div></div></td>
+          <td><div className="app-cell"><AppIcon iconUrl={app.iconUrl} hasIcon={app.hasIcon}/><div><Link className="app-name" to={`/applications/${encodeURIComponent(app.appId)}/detail`}>{app.appName}</Link><small>{app.appId}</small></div></div></td>
           <td><StatusBadge status={app.status}/>{!app.hasApprovedAudience && <small className="small-warning">未配置核准範圍</small>}</td>
           <td>{app.minBridgeVersion}</td><td className="cap-cell">{app.requiredCapabilities.length ? app.requiredCapabilities.map(c => context.capabilityOptions.find(o=>o.value===c)?.label ?? c).join('、') : '—'}</td>
           <td><time dateTime={app.updatedAt}>{formatDate(app.updatedAt)}</time></td>
