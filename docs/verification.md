@@ -19,4 +19,4 @@ Validated against exact backend admin v0.2 sample (copied from canonical backend
 | Vite 同源 /api → Python Uvicorn → PostgreSQL 17.12 + MinIO | HTTP cross-stack PASS（Admin 7 路徑、Native 6 路徑中的實際操作、圖示、修訂、授權與上／下架） |
 | Chromium 真實 v0.2 UI | 本地瀏覽器缺失，官方 CDN 下載被拒；新增 GitHub Actions browser-contract gate，待正式 CI 驗收 |
 
-本地 MinIO 使用官方 source 的隔離 loopback 測試變體，並非未修改官方 image 或正式公司環境。GitHub Actions 的 browser-contract job 使用固定的後端契約 commit 與官方容器，檢查真實圖示下載、建立草稿、授權 gate、編輯、no-op、列表、手機寬度與畫面錯誤。公司 SSO、iOS/眼鏡真機及內網環境需另外聯調。
+本地 MinIO 使用官方 source 的隔離 loopback 測試變體，並非未修改官方 image 或正式公司環境。GitHub Actions 的 browser-contract job 使用固定的後端契約 commit 與未修改官方 MinIO 固定 source build 與 PostgreSQL 容器，檢查真實圖示下載、建立草稿、授權 gate、編輯、no-op、列表、手機寬度與畫面錯誤。公司 SSO、iOS/眼鏡真機及內網環境需另外聯調。

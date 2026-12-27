@@ -20,14 +20,14 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
   browser-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       # Exact backend contract commit is deliberately pinned for reproducible integration.
       - uses: actions/checkout@v4
         with:
           repository: CurrentTi1024/glasses-platform-backend
-          ref: 4c5564253d3a43e40abef4f7ed01931f5822e74d
+          ref: 96720dfa3c0b2c0244bcbbad91460c55ddba0240
           path: .ci-backend
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -40,35 +40,15 @@ jobs:
       - run: npm ci
       - run: pip install -r .ci-backend/requirements.lock
       - run: npx playwright install --with-deps chromium
-      - name: Start isolated PostgreSQL and MinIO
-        run: |
-          pgpassword=$(openssl rand -hex 18)
-          minioaccess="test-$(openssl rand -hex 8)"
-          miniosecret=$(openssl rand -hex 24)
-          echo "::add-mask::$pgpassword"
-          echo "::add-mask::$minioaccess"
-          echo "::add-mask::$miniosecret"
-          export POSTGRES_USER=glasses_test POSTGRES_PASSWORD="$pgpassword" MINIO_ACCESS_KEY="$minioaccess" MINIO_SECRET_KEY="$miniosecret"
-          docker compose -f .ci-backend/deploy/compose.storage.yaml up -d
-          for i in $(seq 1 60); do
-            if docker compose -f .ci-backend/deploy/compose.storage.yaml exec -T postgres pg_isready -U glasses_test -d glasses && curl -fsS http://127.0.0.1:59000/minio/health/live; then break; fi
-            sleep 2
-          done
-          docker compose -f .ci-backend/deploy/compose.storage.yaml exec -T postgres pg_isready -U glasses_test -d glasses
-          curl -fsS http://127.0.0.1:59000/minio/health/live
-          {
-            echo "POSTGRES_USER=glasses_test"
-            echo "POSTGRES_PASSWORD=$pgpassword"
-            echo "MINIO_ACCESS_KEY=$minioaccess"
-            echo "MINIO_SECRET_KEY=$miniosecret"
-            echo "DATABASE_URL=postgresql+asyncpg://glasses_test:$pgpassword@127.0.0.1:55432/glasses"
-            echo "MINIO_ENDPOINT=http://127.0.0.1:59000"
-            echo "MINIO_BUCKET=glasses-browser"
-            echo "APP_ENV=development"
-            echo "DEV_FIXTURE_ENABLED=true"
-            echo "DEV_ADMIN_ENABLED=true"
-          } >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.7'
+          cache: false
+      - name: Start isolated PostgreSQL and official MinIO
+        run: bash .ci-backend/deploy/ci-storage.sh start
       - name: Migrate empty database and create private test bucket
+        env:
+          MINIO_BUCKET: glasses-browser
         run: |
           cd .ci-backend
           alembic upgrade head
@@ -83,6 +63,11 @@ jobs:
                        config=Config(s3={"addressing_style":"path"})).create_bucket(Bucket=os.environ["MINIO_BUCKET"])
           PY
       - name: Real browser and backend contract
+        env:
+          MINIO_BUCKET: glasses-browser
+          APP_ENV: development
+          DEV_FIXTURE_ENABLED: 'true'
+          DEV_ADMIN_ENABLED: 'true'
         run: |
           (cd .ci-backend && python -m uvicorn app.main:app --host 127.0.0.1 --port 5080 --no-proxy-headers) >/tmp/glasses-api.log 2>&1 &
           VITE_DEV_MOCK=false DEV_API_PROXY_TARGET=http://127.0.0.1:5080 VITE_ICON_ORIGIN=http://127.0.0.1:59000 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort >/tmp/glasses-ui.log 2>&1 &
@@ -93,4 +78,4 @@ jobs:
           curl -fsS http://127.0.0.1:5173/api/admin/v1/context -H 'Content-Type: application/json' -d '{}'
           GLASSES_BROWSER_URL=http://127.0.0.1:5173 npm run test:browser
       - if: always()
-        run: docker compose -f .ci-backend/deploy/compose.storage.yaml down -v
+        run: bash .ci-backend/deploy/ci-storage.sh stop
