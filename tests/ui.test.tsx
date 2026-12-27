@@ -23,24 +23,31 @@ describe('admin workflow',()=>{
     fireEvent.click(screen.getByLabelText('文字顯示'));
     fireEvent.click(screen.getByRole('button',{name:'建立草稿'}));
     expect(await screen.findByRole('heading',{name:'知識庫'})).toBeTruthy();
+    await waitFor(()=>expect((screen.getByRole('button',{name:'上架應用'}) as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(screen.getByRole('button',{name:'上架應用'}));
     fireEvent.click(screen.getByRole('button',{name:'確認上架'}));
     await screen.findByText('已上架應用。');
-    expect((screen.getByLabelText(/應用入口/) as HTMLInputElement).disabled).toBe(true);
+    await waitFor(()=>{
+      expect((screen.getByLabelText(/應用入口/) as HTMLInputElement).disabled).toBe(true);
+      expect((screen.getByLabelText(/應用名稱/) as HTMLInputElement).disabled).toBe(false);
+    });
     fireEvent.change(screen.getByLabelText(/應用名稱/),{target:{value:'新知識庫'}});
     expect((screen.getByRole('button',{name:'下架應用'}) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('button',{name:'儲存變更'}));
     await screen.findByText('已儲存變更。');
     expect(screen.getByRole('heading',{name:'新知識庫'})).toBeTruthy();
+    await waitFor(()=>expect((screen.getByRole('button',{name:'下架應用'}) as HTMLButtonElement).disabled).toBe(false));
     // A normalized no-op may return the same revision; reset the form independently.
     fireEvent.change(screen.getByLabelText(/應用名稱/),{target:{value:'  新知識庫  '}});
     fireEvent.click(screen.getByRole('button',{name:'儲存變更'}));
-    await waitFor(()=>expect((screen.getByLabelText(/應用名稱/) as HTMLInputElement).value).toBe('新知識庫'));
-    expect((screen.getByRole('button',{name:'下架應用'}) as HTMLButtonElement).disabled).toBe(false);
+    await waitFor(()=>{
+      expect((screen.getByLabelText(/應用名稱/) as HTMLInputElement).value).toBe('新知識庫');
+      expect((screen.getByRole('button',{name:'下架應用'}) as HTMLButtonElement).disabled).toBe(false);
+    });
     fireEvent.click(screen.getByRole('button',{name:'下架應用'}));
     fireEvent.click(screen.getByRole('button',{name:'確認下架'}));
     await screen.findByText('已下架應用。');
-    expect((screen.getByLabelText(/應用入口/) as HTMLInputElement).disabled).toBe(false);
+    await waitFor(()=>expect((screen.getByLabelText(/應用入口/) as HTMLInputElement).disabled).toBe(false));
   });
   it('opens the detail route for a valid app ID named new',async()=>{
     setup().renderApp();
